@@ -1,0 +1,44 @@
+{
+  "_说明": "FH6 交通密度改写规则（已按游戏真实文件校准）。每个预设可带 files（media 下的相对路径，锁定只改这些文件），避免 min/max 等通用属性误伤全游戏。find=正则，replace 里的 {V} 由界面“数值”替换。修改前自动备份，可一键还原。",
+  "file_filters": [".xml"],
+  "presets": [
+    {
+      "id": "traffic_off",
+      "label": "关闭/极少车流（单人）",
+      "replace_value": "0",
+      "files": [
+        "OpenWorld/Brio/AIDensities/DensityValues_Default.xml",
+        "OpenWorld/Brio/AIDensities/DensityValues_CityTour.xml",
+        "OpenWorld/Brio/AIDensities/DensityValues_Race.xml",
+        "OpenWorld/Brio/AIDensities/DensityValues_IE.xml",
+        "OpenWorld/Brio/AIDensities/DensityValues_HideSeek.xml",
+        "OpenWorld/Brio/AIDensities/DensityValues_Sim.xml"
+      ],
+      "rules": [
+        {
+          "find": "(<Density id=\"[0-9]+\" name=\"[^\"]*\" color=\"[^\"]*\" min=\")[^\"]*(\" max=\")[^\"]*(\")",
+          "replace": "\\g<1>{V}\\g<2>{V}\\g<3>"
+        }
+      ]
+    },
+    {
+      "id": "traffic_custom",
+      "label": "自定义车流量（1.0≈满）",
+      "replace_value": "1.0",
+      "files": [
+        "OpenWorld/Brio/AIDensities/DensityValues_Default.xml",
+        "OpenWorld/Brio/AIDensities/DensityValues_CityTour.xml",
+        "OpenWorld/Brio/AIDensities/DensityValues_Race.xml",
+        "OpenWorld/Brio/AIDensities/DensityValues_IE.xml",
+        "OpenWorld/Brio/AIDensities/DensityValues_HideSeek.xml",
+        "OpenWorld/Brio/AIDensities/DensityValues_Sim.xml"
+      ],
+      "rules": [
+        {
+          "find": "(<Density id=\"[0-9]+\" name=\"[^\"]*\" color=\"[^\"]*\" min=\")[^\"]*(\" max=\")[^\"]*(\")",
+          "replace": "\\g<1>{V}\\g<2>{V}\\g<3>"
+        }
+      ]
+    }
+  ]
+}
